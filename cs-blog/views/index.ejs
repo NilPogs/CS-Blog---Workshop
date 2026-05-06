@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter-Strike News & Blog</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
+    }
+    .cs-gradient {
+      background: linear-gradient(135deg, #ff6b00 0%, #ffaa00 100%);
+    }
+    .cs-card {
+      background: rgba(26, 26, 46, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 107, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+    .cs-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 107, 0, 0.6);
+      box-shadow: 0 20px 40px rgba(255, 107, 0, 0.3);
+    }
+    .neon-text {
+      text-shadow: 0 0 10px rgba(255, 107, 0, 0.8), 0 0 20px rgba(255, 107, 0, 0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-white">
+  
+  <!-- Header -->
+  <header class="cs-gradient shadow-lg">
+    <div class="container mx-auto px-4 py-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="text-4xl font-bold tracking-wider">CS:GO NEWS</h1>
+          <p class="text-sm text-gray-900 mt-1">Counter-Strike Gaming Hub</p>
+        </div>
+        <a href="/admin/login" class="bg-gray-900 hover:bg-gray-800 px-6 py-2 rounded-lg font-semibold transition">
+          Admin Login
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="container mx-auto px-4 py-12">
+    <div class="text-center mb-12">
+      <h2 class="text-5xl font-bold neon-text mb-4">LATEST NEWS & UPDATES</h2>
+      <p class="text-gray-400 text-lg">Stay updated with the latest Counter-Strike content</p>
+    </div>
+
+    <!-- Posts Grid -->
+    <% if (posts.length === 0) { %>
+      <div class="text-center py-20">
+        <div class="text-6xl mb-4">🎮</div>
+        <h3 class="text-2xl text-gray-400">No posts yet</h3>
+        <p class="text-gray-500 mt-2">Check back soon for the latest CS:GO news!</p>
+      </div>
+    <% } else { %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <% posts.forEach(post => { %>
+          <article class="cs-card rounded-xl overflow-hidden">
+            <% if (post.image_url) { %>
+              <div class="h-48 overflow-hidden">
+                <img src="<%= post.image_url %>" alt="<%= post.title %>" class="w-full h-full object-cover">
+              </div>
+            <% } else { %>
+              <div class="h-48 cs-gradient flex items-center justify-center">
+                <span class="text-6xl">🎯</span>
+              </div>
+            <% } %>
+            
+            <div class="p-6">
+              <h3 class="text-2xl font-bold mb-3 text-orange-400 hover:text-orange-300">
+                <a href="/post/<%= post.id %>"><%= post.title %></a>
+              </h3>
+              <p class="text-gray-400 mb-4 line-clamp-3">
+                <%= post.content.substring(0, 150) %>...
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">
+                  <%= new Date(post.created_at).toLocaleDateString() %>
+                </span>
+                <a href="/post/<%= post.id %>" class="cs-gradient text-gray-900 px-4 py-2 rounded-lg font-semibold hover:opacity-90 transition">
+                  Read More →
+                </a>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 mt-20 py-8">
+    <div class="container mx-auto px-4 text-center text-gray-500">
+      <p>&copy; 2024 CS:GO News Hub. All rights reserved.</p>
+      <p class="mt-2 text-sm">Built for Counter-Strike enthusiasts 🎮</p>
+    </div>
+  </footer>
+
+</body>
+</html>
